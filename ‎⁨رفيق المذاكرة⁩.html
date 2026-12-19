@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رفيق المذاكرة</title>
+<meta name="claude:search" content="أداة مذاكرة بالعربي: تضيف موادك وتواريخ اختباراتك فتطلع لك الأيام المتبقية وخطة اليوم حسب قرب الاختبار وصعوبة المادة. تقترح قنوات يوتيوب تعليمية للمادة، وتشرح لك المادة وتختبرك بالذكاء الاصطناعي، ومعها مؤقت تركيز يسجل وقت مذاكرتك. تدعم الوضع الداكن والفاتح.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f6fb;--card:#fff;--fg:#0f172a;--mut:#64748b;--line:#e2e8f0;--ac:#4f46e5;--acf:#fff;--ok:#059669;--warn:#d97706;--bad:#dc2626;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#151c33;--fg:#f1f5f9;--mut:#94a3b8;--line:#263052;--ac:#818cf8;--acf:#0b1020;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#151c33;--fg:#f1f5f9;--mut:#94a3b8;--line:#263052;--ac:#818cf8;--acf:#0b1020;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;padding:16px;line-height:1.6}
+main{max-width:660px;margin:0 auto;display:grid;gap:14px}
+h1{margin:4px 0 0;font-size:24px}h1+p{margin:0;color:var(--mut)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{margin:0 0 10px;font-size:17px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+#n,#at{flex:2 1 150px}#d{flex:1 1 140px}#f{flex:0 0 auto}#h{width:90px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--ac);color:var(--acf);font-weight:700}
+button.g{background:var(--bg);color:var(--fg);border:1px solid var(--line);font-weight:600;padding:7px 11px;font-size:14px}
+.it{padding:12px 0;border-top:1px solid var(--line)}.it:first-child{border-top:0}
+.top{display:flex;align-items:center;gap:10px}.top b{flex:1}
+small,.em{color:var(--mut)}.em{margin:6px 0}
+.pill{border-radius:99px;padding:3px 12px;font-weight:700;font-size:14px;color:#fff;white-space:nowrap}
+.x{background:none;color:var(--mut);padding:4px 8px;font-size:18px;border:0}
+.bar{height:8px;border-radius:4px;background:var(--bg);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ac)}
+#st,#gr,#tr{flex:1 1 110px}#cu{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+button.on{background:var(--ac);color:var(--acf);border-color:var(--ac);opacity:.75}
+.wk{display:flex;gap:6px;align-items:flex-end;height:80px;margin:10px 0;direction:ltr}.wk div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.wk i{display:block;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px}
+#dw select{flex:1 1 72px}
+button.op{display:block;width:100%;text-align:right;margin-top:6px}
+.chs{display:grid;gap:6px;margin-top:8px}
+.chs a{display:block;text-decoration:none;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.chs small{display:block}.lg{font-size:12px;color:var(--acf);background:var(--ac);border-radius:6px;padding:0 6px}
+#sg{margin-top:8px}
+#ao{white-space:pre-wrap;margin-top:10px}
+.qa{border-top:1px solid var(--line);padding:10px 0}.qa p{margin:4px 0;color:var(--ok);font-weight:600}
+#tm{font-size:56px;font-weight:800;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+#md{text-align:center;color:var(--mut);margin-bottom:8px}
+.c{justify-content:center}
+</style>
+</head>
+<body>
+<main>
+<div class="row" style="justify-content:space-between"><div><h1>📚 رفيق المذاكرة</h1><p>موادك، قنوات عربية، وشروحات بالذكاء الاصطناعي في مكان واحد.</p></div><button class="g" id="th" aria-label="الوضع الليلي">🌙</button></div>
+
+<section>
+<h2>🎓 صفي الدراسي</h2>
+<div class="row"><select id="st"></select><select id="gr"></select><select id="tr" hidden></select></div>
+<div id="cu"></div>
+</section>
+
+<section>
+<h2>موادي واختباراتي</h2>
+<div class="row"><input id="n" type="text" placeholder="اسم المادة (مثلاً: فيزياء)"><span class="row" id="dw"></span><select id="f"><option value="1">سهلة</option><option value="1.5" selected>متوسطة</option><option value="2">صعبة</option></select><button id="add">إضافة</button></div>
+<div id="sg"></div>
+<div id="ex"></div>
+</section>
+
+<section>
+<h2>خطة اليوم</h2>
+<div class="row">كم ساعة تقدر تذاكر اليوم؟ <input id="h" type="text" inputmode="decimal" autocomplete="off" value="3"></div>
+<div class="row" style="margin-top:8px"><input id="pn" type="text" placeholder="أضف مادة للخطة (مثلاً: فيزياء)" style="flex:1 1 150px"><button id="pa">إضافة</button></div>
+<div id="pl"></div>
+</section>
+
+<section>
+<h2>🤖 مساعد المذاكرة</h2>
+<div class="row"><select id="as"></select><input id="at" type="text" placeholder="موضوع محدد؟ (اختياري)"></div>
+<div class="row" style="margin-top:8px"><button id="bx">اشرح لي</button><button id="bq">اختبرني</button><select id="qn"><option value="5">٥ أسئلة</option><option value="10">١٠ أسئلة</option><option value="15">١٥ سؤال</option></select></div>
+<div id="ao" class="em">اختر مادة واضغط اشرح أو اختبرني.</div>
+</section>
+
+<section>
+<h2>مؤقت التركيز</h2>
+<div class="row c" style="margin-bottom:8px">أذاكر: <select id="ts"></select></div>
+<div class="row c" style="margin-bottom:8px">مذاكرة <input id="fm" type="text" inputmode="numeric" value="25" style="width:56px"> دقيقة · راحة <input id="bm" type="text" inputmode="numeric" value="5" style="width:56px"> دقيقة</div>
+<div id="md">وقت مذاكرة</div>
+<div id="tm">25:00</div>
+<div class="row c" style="margin-top:10px"><button id="go">▶ ابدأ</button><button class="g" id="rs">↺ إعادة</button></div>
+</section>
+<section>
+<h2>📈 سجل الإنجاز</h2>
+<div id="lg"></div>
+</section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},E=[],H=3,OP={},TS=null,EDIT=null,LG=[],P={st:'',gr:'',tr:''};
+try{E=JSON.parse(localStorage.getItem('ex')||'[]');H=+localStorage.getItem('hrs')||3}catch(e){}
+E.forEach(function(x,i){x.id=x.id||Date.now()+i;x.f=x.f||1.5;x.m=x.m||0});
+try{P=JSON.parse(localStorage.getItem('prof'))||P}catch(e){}
+try{LG=JSON.parse(localStorage.getItem('log')||'[]')}catch(e){}
+$('h').value=H;
+function save(){try{localStorage.setItem('ex',JSON.stringify(E));localStorage.setItem('hrs',H);localStorage.setItem('log',JSON.stringify(LG.slice(-500)))}catch(e){}}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function left(d){var t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+'T00:00')-t)/864e5)}
+function fm(m){var h=Math.floor(m/60),r=m%60;return (h?h+' ساعة':'')+(h&&r?' و ':'')+(r?r+' دقيقة':'')||'0'}
+function col(n){return n<=3?'var(--bad)':n<=10?'var(--warn)':'var(--ok)'}
+var KH=['أكاديمية خان بالعربي','ع','شروحات من الأساس لمعظم المواد','Khan Academy Arabic'],ED=['إدراك Edraak','ع','دورات جامعية مجانية','Edraak إدراك'],RW=['رواق Rwaq','ع','محاضرات ومساقات جامعية','Rwaq رواق'],DH=['الدحيح','ع','علوم وتاريخ بأسلوب ممتع','الدحيح'],
+EY=['عين الإثرائية','ع','القناة التعليمية للمناهج السعودية','قناة عين الإثرائية'],
+SE=['Smart Education','ع','ابتدائي ومتوسط: لغتي ورياضيات واجتماعيات ودراسات إسلامية ومهارات رقمية','Smart Education شرح المنهج السعودي','ام'],
+HS=['حلول المنهج السعودي','ع','حلول وشرح من الأول الابتدائي للثالث الثانوي','حلول المنهج السعودي'],
+AN=['علي العنبري رياضيات','ع','رياضيات الثانوي بكل المقررات','علي العنبري رياضيات','ث'],
+AW=['عبدالوهاب العوهلي','ع','رياضيات الثانوي (مسارات) بقوائم مرتبة','عبدالوهاب العوهلي رياضيات','ث'],
+KK=['محمد كحك','ع','فيزياء ورياضيات للثانوي','محمد كحك فيزياء','ث'],
+KT=['فاهم مع خطاب','ع','رياضيات ومراجعات ابتدائي ومتوسط','خطوة فهم محمد خطاب','ام'],
+YK=['يوسف الخليفي','ع','رياضيات من ثالث ابتدائي لثالث متوسط','يوسف الخليفي رياضيات','ام'],
+QR=['عبدالله القرني','ع','رياضيات الابتدائي والمتوسط','عبدالله سالم القرني رياضيات ابتدائي ومتوسط','ام'],
+AP=['عبدالله Physics','ع','فيزياء الثانوي بالمنهج السعودي','عبدالله Physics','ث'],
+AH=['أحمد الحربي','ع','كيمياء وفيزياء للثانوي','Ahmed Alharbi احمد الحربي كيمياء','ث'],
+MS=['الموسوعة محمد صالح','ع','أحياء الثانوي بالمنهج السعودي','الموسوعة محمد صالح أحياء','ث'],
+AD=['أدبيات حلول وشرح','ع','حل وشرح كتب العلوم للمتوسط','قناة أدبيات حلول وشرح','م'];
+var G=[EY,SE,HS,RW,ED,KH];
+var C=[
+[['رياضيات','math','جبر','تفاضل','calculus','algebra','هندسة رياضية'],[AN,AW,KK,KT,YK,QR,SE,EY]],
+[['فيزياء','physics'],[AP,KK,AH,EY,HS]],
+[['كيمياء','chemistry','عضوية'],[AH,EY,HS]],
+[['أحياء','احياء','biology','وراثة','خلية'],[MS,EY,HS]],
+[['برمجة','programming','الحاسب','computer','كود','code','python','web','ويب'],[['Elzero Web School','ع','برمجة ويب بالعربي'],['Programming Advices','ع','برمجة بأسلوب بسيط'],['Hassouna Academy','ع','دورات برمجة كاملة'],['Codezilla','ع','برمجة وتقنية']]],
+[['رقمية','تقنية'],[SE,HS,EY]],
+[['تاريخ','history','حضارة'],[SE,HS,DH,RW]],
+[['إحصاء','احصاء','statistics','احتمالات','probability'],[RW,KH,ED]],
+[['اقتصاد','economics','محاسبة','accounting','إدارة','تسويق'],[HS,RW,ED,KH,DH]],
+[['طب','medicine','تشريح','anatomy','تمريض','صيدلة','physiology'],[RW,ED,DH]],
+[['هندسة','engineering','دوائر','كهرباء','ميكانيكا','electronics'],[RW,ED,KH]],
+[['علوم','science','نفس','psychology'],[SE,AD,KT,EY,HS,DH]],
+[['عربي','لغتي','نحو','أدب','بلاغة','إملاء'],[SE,KT,HS,EY]],
+[['انجليزي','إنجليزي','english','ترجمة'],[['@EnglishLanguageAcademy','إنجليزي','قناة لتعلم اللغة الإنجليزية','','','https://www.youtube.com/@EnglishLanguageAcademy'],['@dalilk4english','إنجليزي','قناة لتعلم اللغة الإنجليزية','','','https://www.youtube.com/@dalilk4english'],['@ZAmericanEnglish','إنجليزي','قناة لتعلم اللغة الإنجليزية','','','https://www.youtube.com/@ZAmericanEnglish'],['@official.omar.abdelrahim','إنجليزي','قناة لتعلم اللغة الإنجليزية','','','https://www.youtube.com/@official.omar.abdelrahim']]],
+[['اجتماعية','جغرافيا'],[SE,HS,EY]],
+[['إسلامية','اسلامية','قرآن','تفسير','حديث','فقه','توحيد'],[SE,HS,EY]]];
+function match(v){v=v.trim().toLowerCase();if(v.length<2)return null;for(var i=0;i<C.length;i++)if(C[i][0].some(function(k){return v.indexOf(k)>-1||k.indexOf(v)>-1}))return C[i][1];return null}
+function fl(l){var c={'ابتدائي':'ا','متوسط':'م','ثانوي':'ث'}[P.st];if(!c)return l;var f=l.filter(function(x){return !x[4]||x[4].indexOf(c)>-1});return f.length?f:l}
+function chl(l){l=fl(l);if(!l.length)return '<p class="em">قنوات هذي المادة بتنضاف قريباً.</p>';return '<div class="chs">'+l.map(function(c){return '<a href="'+(c[5]||'https://www.youtube.com/results?search_query='+encodeURIComponent(c[3]||c[0]))+'" target="_blank" rel="noopener"><b dir="auto">'+esc(c[0])+'</b> <span class="lg">'+c[1]+'</span><small>'+esc(c[2])+'</small></a>'}).join('')+'</div>'}
+$('n').oninput=function(){var m=match(this.value);$('sg').innerHTML=m?'<small>قنوات مقترحة لهذي المادة:</small>'+chl(m):''};
+var GN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'],ST={'ابتدائي':6,'متوسط':3,'ثانوي':3},TR=['المسار العام','علوم الحاسب والهندسة','الصحة والحياة','إدارة الأعمال','الشرعي'];
+var CA1=['القرآن الكريم','الدراسات الإسلامية','لغتي','الرياضيات','العلوم','اللغة الإنجليزية'],CA2=CA1.concat(['الدراسات الاجتماعية','المهارات الرقمية']),
+CM=['القرآن الكريم والدراسات الإسلامية','اللغة العربية','الرياضيات','العلوم','الدراسات الاجتماعية','اللغة الإنجليزية','المهارات الرقمية','المهارات الحياتية والأسرية'],
+CS1=['الدراسات الإسلامية','اللغة العربية','اللغة الإنجليزية','الرياضيات','الأحياء','الكيمياء','الفيزياء','الدراسات الاجتماعية','التقنية الرقمية'],
+CB=['الدراسات الإسلامية','اللغة العربية','اللغة الإنجليزية','الرياضيات'],
+CT={'المسار العام':['الفيزياء','الكيمياء','الأحياء','الدراسات الاجتماعية','التقنية الرقمية'],'علوم الحاسب والهندسة':['الفيزياء','الكيمياء','علوم الحاسب','الهندسة'],'الصحة والحياة':['الأحياء','الكيمياء','الفيزياء','العلوم الصحية'],'إدارة الأعمال':['إدارة الأعمال','المحاسبة','الاقتصاد','الدراسات الاجتماعية'],'الشرعي':['التفسير','الحديث','الفقه','التوحيد','البلاغة والأدب']};
+function cur(){var st=P.st,g=+P.gr;if(!st||!g)return [];if(st=='ابتدائي')return g<4?CA1:CA2;if(st=='متوسط')return CM;if(g==1)return CS1;return P.tr&&CT[P.tr]?CB.concat(CT[P.tr]):[]}
+function prof(){var st=$('st'),gr=$('gr'),tr=$('tr');
+st.innerHTML='<option value="">المرحلة</option>'+Object.keys(ST).map(function(k){return '<option>'+k+'</option>'}).join('');st.value=P.st||'';
+var n=ST[P.st]||0,o='<option value="">الصف</option>';for(var i=1;i<=n;i++)o+='<option value="'+i+'">'+GN[i-1]+'</option>';gr.innerHTML=o;gr.value=P.gr||'';gr.hidden=!P.st;
+tr.hidden=!(P.st=='ثانوي'&&+P.gr>=2);tr.innerHTML='<option value="">المسار</option>'+TR.map(function(k){return '<option>'+k+'</option>'}).join('');tr.value=P.tr||''}
+function chips(){var c=cur();if(!c.length){$('cu').innerHTML='<p class="em">'+(P.st=='ثانوي'&&+P.gr>=2&&!P.tr?'اختر مسارك وتطلع لك موادك.':'اختر مرحلتك وصفك وتطلع لك موادك.')+'</p>';return}
+var names=E.map(function(x){return x.n});
+$('cu').innerHTML=c.map(function(n){var on=names.indexOf(n)>-1;return '<button class="g'+(on?' on':'')+'" data-s="'+esc(n)+'"'+(on?' disabled':'')+'>'+(on?'✓ ':'+ ')+esc(n)+'</button>'}).join('')+'<button class="g" id="aa">إضافة الكل</button><p class="em" style="flex:1 0 100%;margin:0">المواد حسب المنهج العام وتختلف شوي من مدرسة لمدرسة، فعدّل عليها بنفسك.</p>'}
+function draw(){
+var TD=new Date().toDateString(),L=E.slice().sort(function(a,b){return (a.d?left(a.d):9999)-(b.d?left(b.d):9999)}),ex='',act=[];
+L.forEach(function(x){var k=x.d?left(x.d):null;x.k=k;if(k===null||k>=0)act.push(x);
+if(EDIT==x.id){ex+='<div class="it"><div class="row"><input id="en" type="text" value="'+esc(x.n).replace(/"/g,'&quot;')+'">'+ds('e',x.d)+'<select id="ef"><option value="1"'+(x.f==1?' selected':'')+'>سهلة</option><option value="1.5"'+(x.f==1.5?' selected':'')+'>متوسطة</option><option value="2"'+(x.f==2?' selected':'')+'>صعبة</option></select><button data-a="sv" data-i="'+x.id+'">حفظ</button><button class="g" data-a="cn">إلغاء</button></div></div>';return}
+ex+='<div class="it"><div class="top"><b>'+esc(x.n)+'<br><small>'+(x.d||'بدون موعد')+' · ذاكرت '+fm(x.m)+'</small></b>'+(k===null?'<button class="g" data-a="ed" data-i="'+x.id+'">📅 حدد الموعد</button>':k<0?'<span class="pill" style="background:var(--mut)">انتهى</span>':'<span class="pill" style="background:'+col(k)+'">'+(k==0?'اليوم!':k+' يوم')+'</span>')+'<button class="x" data-a="ed" data-i="'+x.id+'" aria-label="تعديل">✎</button><button class="x" data-a="rm" data-i="'+x.id+'" aria-label="حذف">✕</button></div>'
++'<div class="row" style="margin-top:6px"><button class="g" data-a="ch" data-i="'+x.id+'">📺 قنوات</button><button class="g" data-a="ex" data-i="'+x.id+'">🤖 شرح</button><button class="g" data-a="qz" data-i="'+x.id+'">📝 اختبرني</button></div>'
++(OP[x.id]?chl(match(x.n)||G):'')+'</div>'});
+$('ex').innerHTML=ex||'<p class="em">ما أضفت مواد للحين.</p>';
+var pl='';
+if(act.length){var w=act.map(function(x){return x.f/Math.max(x.k===null?21:x.k,1)}),s=w.reduce(function(a,b){return a+b},0),tot=H*60;
+act.forEach(function(x,j){var m=Math.max(5,Math.round(tot*w[j]/s/5)*5);
+pl+='<div class="it"><div class="top"><input type="checkbox" data-a="dn" data-i="'+x.id+'"'+(x.dn==TD?' checked':'')+' aria-label="تم"><b>'+esc(x.n)+'</b><span>'+fm(m)+'</span></div><div class="bar"><i style="width:'+Math.round(w[j]/s*100)+'%"></i></div></div>'});
+pl+='<p class="em">أنجزت '+act.filter(function(x){return x.dn==TD}).length+' من '+act.length+' · الأقرب والأصعب ياخذ وقت أكثر.</p>'}
+else pl='<p class="em">اكتب اسم مادة في الخانة فوق وتطلع لك الخطة هنا.</p>';
+$('pl').innerHTML=pl;
+var nm=E.map(function(x){return x.n});cur().forEach(function(n){if(nm.indexOf(n)<0)nm.push(n)});
+var a=$('as'),pa=a.value;a.innerHTML=nm.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')+'<option value="__o">أخرى (اكتبها في خانة الموضوع)</option>';if(pa)a.value=pa;
+var t=$('ts');t.innerHTML='<option value="">بدون تحديد مادة</option>'+E.map(function(x){return '<option value="'+x.id+'">'+esc(x.n)+'</option>'}).join('');if(TS)t.value=TS;
+chips();lgd()}
+$('add').onclick=function(){var n=$('n').value.trim(),d=gd('a');if(!n)return;E.push({id:Date.now(),n:n,d:d||'',f:+$('f').value,m:0});$('n').value='';cd('a');$('sg').innerHTML='';save();draw()};
+$('ex').onclick=function(e){var b=e.target.closest('button[data-a]');if(!b)return;var id=+b.getAttribute('data-i'),a=b.getAttribute('data-a');
+if(a=='rm'){E=E.filter(function(x){return x.id!=id});save();draw()}
+else if(a=='ch'){OP[id]=!OP[id];draw()}
+else if(a=='ed'){EDIT=id;draw()}else if(a=='cn'){EDIT=null;draw()}
+else if(a=='sv'){var x=E.find(function(y){return y.id==id}),nn=$('en').value.trim();if(x&&nn){x.n=nn;x.d=gd('e');x.f=+$('ef').value;save()}EDIT=null;draw()}
+else{var x=E.find(function(y){return y.id==id});if(!x)return;$('as').value=x.n;$('at').value='';run(a,x.n);$('ao').scrollIntoView({behavior:'smooth',block:'center'})}};
+$('ex').onchange=function(e){var t=e.target;if(t.getAttribute('data-a')=='dt'&&t.value){var id=+t.getAttribute('data-i'),x=E.find(function(y){return y.id==id});if(x){x.d=t.value;save();draw()}}};
+$('cu').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.id=='aa')cur().forEach(add);else if(b.getAttribute('data-s'))add(b.getAttribute('data-s'));save();draw()};
+function add(n){if(!E.some(function(x){return x.n==n}))E.push({id:Date.now()+Math.floor(Math.random()*1e6),n:n,d:'',f:1.5,m:0})}
+function sp(){try{localStorage.setItem('prof',JSON.stringify(P))}catch(e){}prof();draw()}
+$('st').onchange=function(){P.st=this.value;P.gr='';P.tr='';sp()};
+$('gr').onchange=function(){P.gr=this.value;P.tr='';sp()};
+$('tr').onchange=function(){P.tr=this.value;sp()};
+$('pl').onchange=function(e){var t=e.target;if(t.getAttribute('data-a')=='dn'){var id=+t.getAttribute('data-i'),x=E.find(function(y){return y.id==id});if(x){x.dn=t.checked?new Date().toDateString():'';save();draw()}}};
+function lgd(){var d0=new Date();d0.setHours(0,0,0,0);var tot=0,by={},days=[0,0,0,0,0,0,0],wk=0;
+LG.forEach(function(l){tot+=l.m;by[l.n]=(by[l.n]||0)+l.m;var k=Math.round((d0-new Date(new Date(l.t).setHours(0,0,0,0)))/864e5);if(k>=0&&k<7){days[6-k]+=l.m;wk+=l.m}});
+var mx=Math.max.apply(null,days.concat([1])),nm=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+var h='<p>إجمالي مذاكرتك: <b>'+fm(tot)+'</b> · جلسات التركيز: <b>'+LG.length+'</b> · هذا الأسبوع: <b>'+fm(wk)+'</b></p><div class="wk">'+days.map(function(m,i){var d=new Date(d0);d.setDate(d.getDate()-(6-i));return '<div><i style="height:'+Math.round(m/mx*55)+'px"></i>'+nm[d.getDay()]+'</div>'}).join('')+'</div>';
+var ks=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
+h+=ks.map(function(k){return '<div class="top"><span style="flex:1">'+esc(k)+'</span><small>'+fm(by[k])+'</small></div>'}).join('')||'<p class="em">ما في جلسات للحين. شغّل المؤقت وتبدأ تتسجل.</p>';
+$('lg').innerHTML=h}
+function quiz(Q){var o=$('ao');o.className='';o.innerHTML='';if(!Q.length){msg('ما قدرت أجهز أسئلة، جرّب مرة ثانية.');return}
+var sc=0,dn=0,sm=document.createElement('div');
+Q.forEach(function(it,i){var d=document.createElement('div'),h=document.createElement('div'),w=document.createElement('p'),ca=+it.a;d.className='qa';h.textContent=(i+1)+'. '+it.q;d.appendChild(h);w.hidden=true;
+it.o.forEach(function(t,k){var b=document.createElement('button');b.className='g op';b.textContent=t;b.onclick=function(){if(d.done)return;d.done=1;dn++;var ok=k==ca;if(ok)sc++;b.textContent=(ok?'✅ ':'❌ ')+t;if(!ok&&d.children[1+ca])d.children[1+ca].textContent='✅ '+it.o[ca];w.style.color=ok?'var(--ok)':'var(--bad)';w.textContent=(ok?'صح! ':'الجواب الصحيح: '+it.o[ca]+'. ')+(it.why||'');w.hidden=false;
+if(dn==Q.length){var pc=Math.round(sc/Q.length*100);sm.className='qa';sm.style.fontWeight='700';sm.textContent='نتيجتك: '+sc+' من '+Q.length+' ('+pc+'٪) — '+(pc>=85?'مستواك ممتاز 🌟':pc>=65?'فهمك جيد، راجع الأخطاء':pc>=40?'محتاج مراجعة أكثر':'ابدأ من الأساسيات وأعد الاختبار')}};d.appendChild(b)});
+d.appendChild(w);o.appendChild(d)});o.appendChild(sm)}
+function dark(){var t=document.documentElement.getAttribute('data-theme');return t?t=='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+function ap(t){document.documentElement.setAttribute('data-theme',t);$('th').textContent=t=='dark'?'☀️':'🌙'}
+$('th').onclick=function(){var t=dark()?'light':'dark';ap(t);try{localStorage.setItem('th',t)}catch(e){}};
+$('pa').onclick=function(){var n=$('pn').value.trim();if(!n)return;add(n);$('pn').value='';save();draw()};
+$('pn').onkeydown=function(e){if(e.key=='Enter')$('pa').click()};
+function ds(id,v){var p=v?v.split('-'):['','',''],y0=new Date().getFullYear(),mn=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],h='<select id="'+id+'d" aria-label="اليوم"><option value="">اليوم</option>';
+for(var i=1;i<=31;i++)h+='<option value="'+i+'"'+(+p[2]==i?' selected':'')+'>'+i+'</option>';
+h+='</select><select id="'+id+'m" aria-label="الشهر"><option value="">الشهر</option>';
+mn.forEach(function(n,i){h+='<option value="'+(i+1)+'"'+(+p[1]==i+1?' selected':'')+'>'+n+'</option>'});
+h+='</select><select id="'+id+'y" aria-label="السنة"><option value="">السنة</option>';
+for(var y=y0;y<=y0+2;y++)h+='<option value="'+y+'"'+(+p[0]==y?' selected':'')+'>'+y+'</option>';
+return h+'</select>'}
+function gd(id){var d=+$(id+'d').value,m=+$(id+'m').value,y=+$(id+'y').value;if(!d||!m||!y)return '';var t=new Date(y,m-1,d);if(t.getMonth()!=m-1)return '';return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2)}
+function cd(id){['d','m','y'].forEach(function(k){$(id+k).value=''})}
+function num(v){return parseFloat(String(v).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/[٫،,]/g,'.'))}
+$('h').oninput=function(){var n=num(this.value);if(n>0){H=Math.min(16,n);save();draw()}};
+$('h').onblur=function(){this.value=H};
+$('ts').onchange=function(){TS=this.value};
+$('bx').onclick=function(){run('ex',$('as').value)};
+$('bq').onclick=function(){run('qz',$('as').value)};
+function msg(t){$('ao').className='em';$('ao').textContent=t}
+async function run(kind,name){
+var o=$('ao'),t=$('at').value.trim(),sub;
+if(!name||name=='__o'){if(!t){msg('اكتب اسم المادة في خانة الموضوع.');return}sub=t}else sub=name+(t?' (الموضوع: '+t+')':'');
+if(P.st&&P.gr)sub+=' — منهج الصف '+GN[P.gr-1]+' '+P.st+(P.tr?' ('+P.tr+')':'')+' في السعودية';
+msg('جاري التحضير...');
+try{var s=window.claude&&await claude.use('sample');if(!s){msg('المساعد الذكي غير متاح في هذا العرض.');return}
+if(kind=='ex'){var r=await s('أنت معلم صبور. اشرح مادة '+sub+' لطالب بالعربية المبسطة وبصيغة نص عادي بدون رموز تنسيق: فكرة عامة، أهم المفاهيم بنقاط قصيرة، مثال واحد، ثم ٣ نصائح للاختبار. لا تزيد عن ٢٥٠ كلمة.',{onText:function(q){o.className='';o.textContent=q.text}});o.className='';o.textContent=r.text}
+else{var N=+$('qn').value||5;
+var q=await s.json('اكتب '+N+' أسئلة اختبار عن '+sub+' بالعربية لطالب، نصفها اختيار من متعدد بأربع خيارات والباقي صح أو خطأ. أرجع JSON فقط بدون أي نص قبله أو بعده: مصفوفة عناصرها {"q":"السؤال","o":["خيار1","خيار2","خيار3","خيار4"],"a":رقم الخيار الصحيح ويبدأ من 0,"why":"سبب الإجابة في جملة"}. وأسئلة الصح والخطأ خياراتها ["صح","خطأ"].',{cache:false});
+quiz(Array.isArray(q)?q.filter(function(it){return it&&it.q&&Array.isArray(it.o)&&it.o.length>1}):[])}
+}catch(e){msg(e&&e.code=='not_granted'?'لازم توافق على استخدام المساعد عشان يشتغل.':e&&e.code=='rate_limited'?'كثرت الطلبات، جرّب بعد شوي.':'صار خطأ، جرّب مرة ثانية.')}}
+function beep(){try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(function(){o.stop();a.close()},400)}catch(e){}}
+function dur(i){var v=num($(i?'bm':'fm').value);return Math.round(Math.min(120,Math.max(1,v||(i?5:25)))*60)}
+var mi=0,sec=dur(0),iv=null;
+$('fm').oninput=$('bm').oninput=function(){if(!iv){sec=dur(mi);tick()}};
+function tick(){$('tm').textContent=('0'+Math.floor(sec/60)).slice(-2)+':'+('0'+sec%60).slice(-2);$('md').textContent=mi?'استراحة':'وقت مذاكرة'}
+$('go').onclick=function(){if(iv){clearInterval(iv);iv=null;this.textContent='▶ كمّل';return}
+this.textContent='⏸ إيقاف';iv=setInterval(function(){sec--;if(sec<0){if(!mi){var q=Math.round(dur(0)/60),x=E.find(function(y){return y.id==$('ts').value});if(x)x.m+=q;LG.push({t:Date.now(),n:x?x.n:'بدون مادة',m:q});save();draw()}beep();mi=1-mi;sec=dur(mi)}tick()},1000)};
+$('rs').onclick=function(){clearInterval(iv);iv=null;mi=0;sec=dur(0);$('go').textContent='▶ ابدأ';tick()};
+try{var sv=localStorage.getItem('th');if(sv)ap(sv);else $('th').textContent=dark()?'☀️':'🌙'}catch(e){}
+$('dw').innerHTML=ds('a');prof();draw();tick();
+</script>
+</body>
+</html>
